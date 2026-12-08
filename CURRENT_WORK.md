@@ -2,6 +2,15 @@
 
 Living status file. Update after meaningful progress. Snapshot date: 2026-07-21.
 
+## Corporate Gyaner product added (2026-12-08)
+- Created live product `6b17b5b1337b10423b1a2701`, slug `corporate-gyaner`, title কর্পোরেট জ্ঞানের ***. User confirmed selling price ৳750 (৳1,000 less 25%) and untracked inventory. `trackQuantity=false`, `stock=null`, `quantity=0`; no invented inventory, cost price, ISBN or shipping weight.
+- Created author Lincoln Hasan / লিংকন হাসান (`6b17b5b0d8ac7d8645c0f12e`) with paraphrased Bangla bio and verified Rokomari author photo; publisher অলকানন্দা (`6b17b5b0337b10423b1a26fe`); category ক্যারিয়ার উন্নয়ন (`6b17b5b0d8ac7d8645c0f131`). Added original Bangla description, reader language warning, SEO fields, hardcover / first edition 2026, Bangla / Bangladesh, 450 pages per supplied Rokomari source (other retailers list 460; confirm physical edition if needed).
+- Compressed supplied cover: 2.1 MB PNG → 221,914-byte 1000×1505 WebP. Preview: 1,050,515 → 685,416 bytes; all 21 pages preserved, contact sheet and full-size page visually checked. Live uploads and author record verified via HTTP 200. Live product route returns HTTP 200.
+- Asset/receipt copies: `/Users/sifatulalamshohan/Downloads/Shobaz Corporate Gyaner/`. No generated PDFs or credentials added to Git.
+- Found product page ignores `trackQuantity=false` and disables buying at quantity zero. Minimal local fix in `frontend/src/app/products/[slug]/ProductDetailClient.tsx` and `frontend/src/types/index.ts`: explicitly untracked items remain available and show no fake low-stock count; existing book-extras changes preserved. THIS FRONTEND FIX STILL NEEDS DEPLOYMENT; live page may show sold out until then. User authorized commit/push; the isolated inventory fix is being pushed. VPS deployment remains required.
+- Checks: six inventory cases passed; frontend production build passed under Node 20; tsc still reports only existing unsupported next.config `eslint` option; lint remains broken (`next lint` unsupported). Targeted whitespace checks passed. Existing CSV CRLF warnings left untouched. No customer order placed.
+- Sources: https://www.rokomari.com/book/586172/corporate-gyaner and https://www.rokomari.com/book/author/142053/lincoln-hasan . Authenticated using existing ignored importer credentials; temporary token removed after work.
+
 ## Order dashboard: Amolbooks features + Shopify-style redesign (2026-11-07, uncommitted)
 Source of the ported features: Amolbooks worktree `~/Documents/Amolbooks/Amolbooks-local/.claude/worktrees/staff-performance` (branch `claude/staff-performance`), not its main checkout.
 - **Shared shell** (new): `backend/upload/static/admin-shell.css` + `admin-shell.js` (`window.ShobazAdmin`): light Polaris look, one sidebar for every custom page (Orders, Incomplete, Import Woo, Customer Manager, Staff Performance, Stock, Customer & Bundle Insights, Profit Dashboard, Customer Searches), top-bar user chip, login, toast, Today's snapshot (revenue, ad spend, profit = revenue − cost − delivery − ad spend, orders; hidden for salesman).

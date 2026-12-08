@@ -595,7 +595,7 @@ export default function ProductDetailClient({ params, initialProduct, initialAut
   const categoryName = getCategoryName(product.category);
   const categorySlug = getCategorySlug(product.category);
   const authorSlug = getAuthorSlug(product.author);
-  const inStock = product.quantity === undefined || product.quantity > 0;
+  const inStock = product.trackQuantity === false || product.quantity === undefined || product.quantity > 0;
   const rating = product.ratingAvr || 0;
   const youtubeId = getYoutubeId(product?.videoUrl);
 

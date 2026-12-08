@@ -13,6 +13,7 @@ export interface Product {
   discountType?: number;
   stock?: number;
   quantity?: number;
+  trackQuantity?: boolean;
   author?: Author | string;
   publisher?: Publisher | string;
   category?: Category;
