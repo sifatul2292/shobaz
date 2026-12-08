@@ -5,7 +5,6 @@ import { Anek_Bangla, Noto_Serif_Bengali, Poppins, Newsreader } from "next/font/
 import { Suspense } from "react";
 import GTMRouteTracker from "@/components/common/GTMRouteTracker";
 import FloatingCart from "@/components/common/FloatingCart";
-import GlobalFreeGiftModal from "@/components/common/GlobalFreeGiftModal";
 import RouteProgress from "@/components/common/RouteProgress";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://shobaz.com').replace(/\/$/, '');
@@ -102,7 +101,6 @@ export default function RootLayout({
         <Toaster position="top-right" />
         {children}
         <FloatingCart />
-        <GlobalFreeGiftModal />
       </body>
     </html>
   );

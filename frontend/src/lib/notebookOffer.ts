@@ -49,12 +49,9 @@ export function getPaidNotebookQty(items: OfferCartItem[]): number {
   );
 }
 
-// Max 1 free notebook per order; offers do NOT stack. Either trigger qualifies.
-export function isFreeNotebookEligible(items: OfferCartItem[]): boolean {
-  return (
-    getPaidNotebookQty(items) >= FREE_NOTEBOOK_MIN_QTY ||
-    getPaidSubtotal(items) >= FREE_NOTEBOOK_THRESHOLD
-  );
+// The free-notebook campaign has ended. Keep old callers from issuing gifts.
+export function isFreeNotebookEligible(_items: OfferCartItem[]): boolean {
+  return false;
 }
 
 // Taka still needed to hit the spend threshold (0 once eligible by spend).

@@ -2,6 +2,14 @@
 
 Living status file. Update after meaningful progress. Snapshot date: 2026-07-21.
 
+## End notebook gift offer; expand bestsellers (2026-12-08)
+- Disabled the free-notebook campaign centrally, removed product/cart/header prompts and global popup, and redirected the obsolete notebook-bundle offer page to `/notebooks` so normal notebook purchases remain available.
+- Cart persistence now drops old free-gift rows while preserving paid items; direct gift insertion is blocked. Checkout already reconciles gifts on mount.
+- Added Corporate Gyaner to the live `our-bestselling-books` tag while preserving its existing tags; live homepage API confirms all 10 books including the new title.
+- Homepage bestsellers now render in a responsive 2/3/5-column grid, with every returned product visible vertically; other sections retain carousels. No fabricated sales counts.
+- Checks: production frontend build passed (Node 20); campaign checks passed (both thresholds disabled, persisted gifts removed, paid items preserved, gift insertion blocked, quantities/totals correct). Browser QA confirmed 10 cards, five desktop columns, Corporate Gyaner present, no horizontal overflow, no bestseller carousel or header gift announcement. Targeted diff whitespace checks passed. Type check remains blocked only by the existing unsupported next.config `eslint` option; lint remains the existing unsupported `next lint` command.
+- Frontend source changes require VPS frontend build/restart. Existing November 29 book-extras/style/bio work remains uncommitted and excluded from this deployment.
+
 ## Corporate Gyaner product added (2026-12-08)
 - Created live product `6b17b5b1337b10423b1a2701`, slug `corporate-gyaner`, title কর্পোরেট জ্ঞানের ***. User confirmed selling price ৳750 (৳1,000 less 25%) and untracked inventory. `trackQuantity=false`, `stock=null`, `quantity=0`; no invented inventory, cost price, ISBN or shipping weight.
 - Created author Lincoln Hasan / লিংকন হাসান (`6b17b5b0d8ac7d8645c0f12e`) with paraphrased Bangla bio and verified Rokomari author photo; publisher অলকানন্দা (`6b17b5b0337b10423b1a26fe`); category ক্যারিয়ার উন্নয়ন (`6b17b5b0d8ac7d8645c0f131`). Added original Bangla description, reader language warning, SEO fields, hardcover / first edition 2026, Bangla / Bangladesh, 450 pages per supplied Rokomari source (other retailers list 460; confirm physical edition if needed).

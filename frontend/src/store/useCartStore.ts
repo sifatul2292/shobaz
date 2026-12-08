@@ -76,6 +76,7 @@ export const useCartStore = create<CartStore>()(
       },
       clearCart: () => set({ items: [] }),
       setFreeGift: (product) => {
+        if (!isFreeNotebookEligible(get().items)) return;
         // Replace any existing gift; only one free notebook per order.
         const paid = get().items.filter((item) => !item.isFreeGift);
         set({
@@ -103,6 +104,10 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: 'shobaz-cart',
+      merge: (persisted, current) => ({
+        ...current,
+        items: ((persisted as Partial<CartStore>)?.items || []).filter((item) => !item.isFreeGift),
+      }),
     }
   )
 );

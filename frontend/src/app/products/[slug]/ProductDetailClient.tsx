@@ -784,14 +784,6 @@ export default function ProductDetailClient({ params, initialProduct, initialAut
                 </a>
               </div>
 
-              {/* Free notebook offer */}
-              <a href="/notebook-bundle" className="pdp-offer">
-                <span aria-hidden="true">🎁</span>
-                <span>
-                  <b>৳৫০০+ অর্ডার</b> বা <b>২টি নোটবুক</b> কিনলে একটি প্রিমিয়াম নোটবুক <b className="pdp-offer-free">ফ্রি</b> — কার্টে গিয়ে বেছে নিন →
-                </span>
-              </a>
-
               {/* Trust */}
               <ul className="pdp-trust">
                 <li><IcRefresh /><span>ফ্রি রিটার্ন</span></li>

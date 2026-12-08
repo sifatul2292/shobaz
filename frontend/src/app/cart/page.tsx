@@ -9,9 +9,7 @@ import api, { imgUrl } from '@/lib/api';
 import { gtmViewCart } from '@/lib/gtm';
 import { phViewCart } from '@/lib/posthog';
 import toast from 'react-hot-toast';
-import FreeNotebookPicker from '@/components/common/FreeNotebookPicker';
 import CheckoutSteps from '@/components/common/CheckoutSteps';
-import { isFreeNotebookEligible, remainingForThreshold } from '@/lib/notebookOffer';
 import { Product } from '@/types';
 
 // ── Design tokens ─────────────────────────────────────────────────────
@@ -196,7 +194,7 @@ interface ShippingCharge {
 
 // ── Page ──────────────────────────────────────────────────────────────
 export default function CartPage() {
-  const { items, updateQuantity, removeItem, getTotalPrice, clearCart, setFreeGift, removeFreeGift } = useCartStore();
+  const { items, updateQuantity, removeItem, getTotalPrice, clearCart, removeFreeGift } = useCartStore();
   const [shippingCharge, setShippingCharge] = useState<ShippingCharge | null>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -219,12 +217,6 @@ export default function CartPage() {
   const paidItems = items.filter((i) => !i.isFreeGift);
   const giftItem = items.find((i) => i.isFreeGift);
   const itemCount = paidItems.reduce((s, i) => s + i.quantity, 0);
-  const eligible = isFreeNotebookEligible(items);
-  const remaining = remainingForThreshold(items);
-  const handlePickGift = (product: Product) => {
-    setFreeGift(product);
-    toast.success(`${product.name} ফ্রি উপহার হিসেবে যোগ হয়েছে! 🎁`);
-  };
 
   return (
     <div className="co-page min-h-screen flex flex-col">
@@ -257,25 +249,6 @@ export default function CartPage() {
                   <GiftRow item={giftItem} onRemove={() => { removeFreeGift(); toast.success('ফ্রি উপহার সরানো হয়েছে'); }} />
                 )}
               </div>
-
-              {/* ── Free notebook offer ── */}
-              {giftItem ? (
-                <div className="ct-offer">
-                  <div className="ct-offer-title">অন্য নোটবুক বেছে নিতে চাইলে নিচে ট্যাপ করুন:</div>
-                  <FreeNotebookPicker selectedId={giftItem.product._id} onPick={handlePickGift} compact />
-                </div>
-              ) : eligible ? (
-                <div className="ct-offer">
-                  <div className="ct-offer-title">🎁 আপনি একটি নোটবুক ফ্রি পাচ্ছেন!</div>
-                  <p className="ct-offer-sub">নিচের যেকোনো একটি প্রিমিয়াম নোটবুক বেছে নিন — সম্পূর্ণ বিনামূল্যে।</p>
-                  <FreeNotebookPicker onPick={handlePickGift} compact />
-                </div>
-              ) : (
-                <div className="ct-offer ct-offer--hint">
-                  <span aria-hidden="true">🎁</span>
-                  <p>আর <b>৳{remaining}</b> যোগ করুন (অথবা ২টি নোটবুক) — সঙ্গে একটি প্রিমিয়াম নোটবুক <b>ফ্রি</b>!</p>
-                </div>
-              )}
 
               <button
                 type="button"

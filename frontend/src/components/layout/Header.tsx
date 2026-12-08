@@ -41,15 +41,12 @@ const NAV_LINKS = [
   { label: 'Communication', href: '/products?tag=people-skill-and-communication' },
   { label: 'Finance Bundle', href: '/finance-bundle' },
   { label: 'Communication Bundle', href: '/communication-bundle' },
-  { label: 'Notebook Bundle', href: '/notebook-bundle' },
+  { label: 'Notebooks', href: '/notebooks' },
 ];
 
 const ANNOUNCEMENTS = [
-  { text: '🎁 ২টি নোটবুক কিনলে ১টি নোটবুক ফ্রি' },
-  { text: '🎁 ৫০০ টাকার উপরে যেকোনো বই কিনলে ১টি নোটবুক ফ্রি' },
   { text: 'নির্বাচিত বইয়ে ৩০% পর্যন্ত ছাড়' },
   { text: 'ঢাকায় মাত্র ৬০ টাকায় ডেলিভারি' },
-  { text: 'প্রতিটি অর্ডারে বিশেষ উপহার' },
 ];
 
 export default function Header() {

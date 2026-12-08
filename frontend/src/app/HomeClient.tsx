@@ -58,17 +58,25 @@ function SectionHead({ title, href, linkLabel = 'সব দেখুন' }: { ti
 }
 
 function ProductSection({
-  title, href, products, onAdd, first = false,
-}: { title: string; href: string; products: Product[]; onAdd: (p: Product) => void; first?: boolean }) {
+  title, href, products, onAdd, first = false, grid = false,
+}: { title: string; href: string; products: Product[]; onAdd: (p: Product) => void; first?: boolean; grid?: boolean }) {
   return (
     <section className={`home-section${first ? ' reveal-load' : ''}`} data-reveal={first ? undefined : ''}>
       <div className="home-wrap">
         <SectionHead title={title} href={href} />
-        <ProductRail label={title}>
-          {products.map((product, i) => (
-            <HomeProductCard key={product._id} product={product} onAdd={onAdd} eager={first && i < 6} />
-          ))}
-        </ProductRail>
+        {grid ? (
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+            {products.map((product, i) => (
+              <HomeProductCard key={product._id} product={product} onAdd={onAdd} eager={first && i < 6} />
+            ))}
+          </div>
+        ) : (
+          <ProductRail label={title}>
+            {products.map((product, i) => (
+              <HomeProductCard key={product._id} product={product} onAdd={onAdd} eager={first && i < 6} />
+            ))}
+          </ProductRail>
+        )}
       </div>
     </section>
   );
@@ -237,6 +245,7 @@ export default function HomePage({ initialData }: { initialData?: HomeInitialDat
               products={rail.products}
               onAdd={handleAddToCart}
               first={idx === 0}
+              grid={rail.href === '/products?tag=our-bestselling-books'}
             />
             {idx === Math.min(1, rails.length - 1) && <PromoBanner />}
           </Fragment>
