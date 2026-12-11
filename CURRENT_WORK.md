@@ -2,6 +2,15 @@
 
 Living status file. Update after meaningful progress. Snapshot date: 2026-07-21.
 
+## Leadership book catalog preparation (2026-12-12, awaiting price/stock)
+- User supplied the Bangla cover for The 21 Irrefutable Laws of Leadership and a PDF. Live catalog inspection found no existing product or John C. Maxwell author. Asked user for selling price and inventory policy; do not invent them or publish until answered.
+- PDF has 320 pages, not a sample. Created a first-20-page public preview (582,166 bytes); original full PDF was not uploaded. Imprint confirms Shobaz Books, September 2026, printed price 650 taka; translator is ইয়াসির মুস্তাফিজ. No ISBN, binding or exact publication day confirmed.
+- Uploaded supplied cover as WebP (99,316 bytes), official Maxwell Leadership portrait as WebP (84,464 bytes), and sample PDF. All return HTTP 200 with correct content types and sizes. Rendered sample title/imprint/body/last sample page and checked contact sheet visually.
+- Created live author `6b1c417cd8ac7d8645c14ce9`, slug `john-c-maxwell`, name জন সি. ম্যাক্সওয়েল / John C. Maxwell, with official portrait and original Bangla bio; read back verified. Source: https://www.maxwellleadership.com/meet-the-team/ and publisher biography https://www.simonandschuster.com/authors/John-C-Maxwell/264538748 .
+- Assets and token-free receipt with exact uploaded URLs: `/Users/sifatulalamshohan/Downloads/Shobaz Leadership/`. Reuse these uploads and author when continuing; do not duplicate. Existing ignored importer credentials used in memory; no token saved. No application code changed, no build/lint needed. Existing November 29 uncommitted work preserved.
+- User requested push and VPS pull command. Commit scope is this catalog handoff section only; unrelated November 29 notes/code remain uncommitted. `git diff --check -- CURRENT_WORK.md` passed; remote branch verified at `d00ca28` before push. VPS checkout path from PM2 config: `/var/www/shobaz`; branch `feature/notebook-free-gift-offer`. This documentation update needs no build/restart.
+- Next: after user's answer, create product with existing Shobaz Books publisher and Marketing & Leadership category, link author/cover/sample, verify live product and pricing/availability. Catalog writes require no VPS build; check live rendering before giving deployment guidance.
+
 ## End notebook gift offer; expand bestsellers (2026-12-08)
 - Disabled the free-notebook campaign centrally, removed product/cart/header prompts and global popup, and redirected the obsolete notebook-bundle offer page to `/notebooks` so normal notebook purchases remain available.
 - Cart persistence now drops old free-gift rows while preserving paid items; direct gift insertion is blocked. Checkout already reconciles gifts on mount.
